@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Sort — Glitch Art Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Pixel Sort</h1>
+    <p class="tagline">Drop a photo. Create glitch art.</p>
+    <button id="theme-toggle" aria-label="Toggle light/dark mode">
+      <span class="icon-sun">☀️</span>
+      <span class="icon-moon">🌙</span>
+    </button>
+  </header>
+
+  <main>
+    <div id="upload-zone" role="button" tabindex="0" aria-label="Upload an image">
+      <div class="upload-content">
+        <div class="upload-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <path d="M24 32V16m0 0l-8 8m8-8l8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 32v4a4 4 0 004 4h24a4 4 0 004-4v-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="upload-text">Drop an image here or click to browse</p>
+        <p class="upload-hint">PNG, JPG, WebP — any size</p>
+      </div>
+      <input type="file" id="file-input" accept="image/*" hidden>
+    </div>
+
+    <div id="demos-bar">
+      <span>Try a demo:</span>
+      <button class="demo-btn" data-demo="sunset">Sunset Gradient</button>
+      <button class="demo-btn" data-demo="geometric">Geometric</button>
+      <button class="demo-btn" data-demo="noise">Perlin Noise</button>
+    </div>
+
+    <div id="workspace" class="hidden">
+      <div id="canvas-container">
+        <canvas id="canvas-original"></canvas>
+        <canvas id="canvas-sorted"></canvas>
+        <div id="comparison-slider">
+          <div id="slider-line"></div>
+          <div id="slider-handle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M8 12H4l4-4v8l-4-4zm8 0h4l-4-4v8l4-4z" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+        <div id="image-info"></div>
+      </div>
+
+      <div id="progress-bar" class="hidden">
+        <div id="progress-fill"></div>
+        <span id="progress-text">Processing...</span>
+      </div>
+
+      <div id="controls">
+        <div class="control-group">
+          <label for="sort-mode">Sort Mode</label>
+          <div class="button-group" id="sort-mode">
+            <button class="mode-btn active" data-mode="brightness">Brightness</button>
+            <button class="mode-btn" data-mode="hue">Hue</button>
+            <button class="mode-btn" data-mode="saturation">Saturation</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="sort-direction">Direction</label>
+          <div class="button-group" id="sort-direction">
+            <button class="dir-btn active" data-dir="right">→ Right</button>
+            <button class="dir-btn" data-dir="left">← Left</button>
+            <button class="dir-btn" data-dir="down">↓ Down</button>
+            <button class="dir-btn" data-dir="up">↑ Up</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="threshold-lower">Lower Threshold: <span id="threshold-lower-val">50</span></label>
+          <input type="range" id="threshold-lower" min="0" max="255" value="50">
+        </div>
+
+        <div class="control-group">
+          <label for="threshold-upper">Upper Threshold: <span id="threshold-upper-val">200</span></label>
+          <input type="range" id="threshold-upper" min="0" max="255" value="200">
+        </div>
+
+        <div class="control-actions">
+          <button id="btn-new" class="btn-secondary">New Image</button>
+          <button id="btn-save" class="btn-primary">Save PNG</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Pixel Sort — real glitch art in your browser. No uploads, no servers.</p>
+  </footer>
+
+  <script src="sorter.js"></script>
+  <script src="demos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
